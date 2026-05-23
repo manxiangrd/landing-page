@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us</title>
+    <title>Manxiang - 744 Yishun</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body {
@@ -14,8 +14,8 @@
 </head>
 <body class="flex items-center justify-center min-h-screen">
     <div id="desktop-view" class="bg-white p-8 rounded-2xl shadow-xl max-w-md w-full text-center hidden">
-        <h1 class="text-2xl font-bold text-gray-800 mb-4">Get in Touch</h1>
-        <p class="text-gray-600 mb-6">We're here to help! You can reach us at the number below.</p>
+        <h1 class="text-2xl font-bold text-gray-800 mb-2">Manxiang</h1>
+        <p class="text-gray-600 mb-6 text-sm">Location: 744 Yishun</p>
         
         <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-6">
             <span id="phone-number" class="text-xl font-mono font-semibold text-blue-600">+65 8628 3426</span>
@@ -40,7 +40,7 @@
 
     <script>
         const phoneNumber = "+6586283426";
-        const waLink = "https://wa.me/6586283426";
+        const whatsappLink = "https://wa.me/6586283426?text=%5BLocation%3A%20Manxiang%20-%20744%20Yishun%5D";
 
         function isMobile() {
             return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
@@ -48,8 +48,10 @@
 
         function handleRedirect() {
             if (isMobile()) {
-                window.location.href = waLink;
+                // Automatically redirect to WhatsApp on mobile
+                window.location.href = whatsappLink;
             } else {
+                // Show the desktop UI with Call and Copy buttons
                 document.getElementById('desktop-view').classList.remove('hidden');
             }
         }
@@ -64,7 +66,7 @@
             });
         }
 
-        // Run on load
+        // Run on page load
         handleRedirect();
     </script>
 </body>
